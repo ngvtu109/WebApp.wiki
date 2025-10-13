@@ -23,116 +23,95 @@ php artisan db:seed
   password <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">255</span>)
 );
 
-<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> products (
-id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY</span> KEY,
-name <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">255</span>),
-price <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">10</span>, <span class="hljs-number">2</span>),
-description TEXT
-);
 
-<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> orders (
-id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY</span> KEY,
-user_id <span class="hljs-type">INT</span>,
-created_at DATETIME,
-<span class="hljs-keyword">FOREIGN</span> KEY (user_id) <span class="hljs-keyword">REFERENCES</span> users(id)
-);
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p></p><h3>H. Một số lưu ý trong thực tế</h3><p></p><ul><li><p>Luôn <b>backup database định kỳ</b>.</p></li><li><p>Theo dõi performance query bằng các công cụ như:</p><ul><li><p><b>EXPLAIN</b> trong MySQL</p></li><li><p>Query Monitor trong WordPress</p></li></ul></li><li><p>Dùng <b>index</b> đúng chỗ để tăng tốc độ truy vấn.</p></li></ul><hr><p></p><h1>User Story 8: Migration</h1><p></p><p></p><h2>Miêu tả</h2><p></p><p>Migration (di chuyển, chuyển đổi) là quá trình chuyển dữ liệu, hệ thống, hoặc nền tảng từ nơi này sang nơi khác — thường với mục tiêu nâng cấp, tối ưu, hoặc thay đổi công nghệ. (Trong Laravel, Migration là công cụ quản lý lược đồ CSDL bằng code).</p><p></p><h2>Code</h2><p></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><code-block _nghost-ng-c587068631="" class="ng-tns-c587068631-121 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c587068631="" class="code-block ng-tns-c587068631-121 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]]" style="display: block;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiuvJrevZ6QAxUAAAAAHQAAAAAQ8wE"><div _ngcontent-ng-c587068631="" class="code-block-decoration header-formatted gds-title-s ng-tns-c587068631-121 ng-star-inserted" style=""><span _ngcontent-ng-c587068631="" class="ng-tns-c587068631-121">PHP</span><div _ngcontent-ng-c587068631="" class="buttons ng-tns-c587068631-121 ng-star-inserted"><button _ngcontent-ng-c587068631="" aria-label="Sao chép mã" mat-icon-button="" mattooltip="Sao chép mã" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c587068631-121 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c587068631="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c587068631="" class="formatted-code-block-internal-container ng-tns-c587068631-121"><div _ngcontent-ng-c587068631="" class="animated-opacity ng-tns-c587068631-121"><pre _ngcontent-ng-c587068631="" class="ng-tns-c587068631-121"><code _ngcontent-ng-c587068631="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c587068631-121"><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Migrations</span>\<span class="hljs-title">Migration</span>;
-<span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Schema</span>\<span class="hljs-title">Blueprint</span>;
-<span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Support</span>\<span class="hljs-title">Facades</span>\<span class="hljs-title">Schema</span>;
+<?php
 
-<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Migration</span> </span>{
-    <span class="hljs-comment">/**
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
      * Run the migrations.
-     */</span>
-    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">up</span>(<span class="hljs-params"></span>): <span class="hljs-title">void</span> </span>{
-        <span class="hljs-comment">// Bảng users (giữ nguyên)</span>
-        Schema::create(<span class="hljs-string">'users'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;id();
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'name'</span>);
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'email'</span>)-&gt;unique();
-            <span class="hljs-variable">$table</span>-&gt;timestamp(<span class="hljs-string">'email_verified_at'</span>)-&gt;nullable();
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'password'</span>);
-            <span class="hljs-variable">$table</span>-&gt;rememberToken();
-            <span class="hljs-variable">$table</span>-&gt;timestamps();
+     */
+    public function up(): void
+    {
+        // Bảng users
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
         });
 
-        <span class="hljs-comment">// Bảng fruits - thông tin các loại trái cây</span>
-        Schema::create(<span class="hljs-string">'fruits'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;id();
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'name'</span>);              <span class="hljs-comment">// Tên trái cây</span>
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'category'</span>);          <span class="hljs-comment">// Loại: nhiệt đới, ôn đới, hàn đới</span>
-            <span class="hljs-variable">$table</span>-&gt;decimal(<span class="hljs-string">'price'</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>);     <span class="hljs-comment">// Giá tiền</span>
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'origin'</span>)-&gt;nullable();<span class="hljs-comment">// Xuất xứ</span>
-            <span class="hljs-variable">$table</span>-&gt;integer(<span class="hljs-string">'stock'</span>)-&gt;default(<span class="hljs-number">0</span>);<span class="hljs-comment">// Số lượng tồn kho</span>
-            <span class="hljs-variable">$table</span>-&gt;timestamps();
+        // Bảng fruits - thông tin các loại trái cây
+        Schema::create('fruits', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');              // Tên trái cây
+            $table->string('category');          // Loại: nhiệt đới, ôn đới, hàn đới
+            $table->decimal('price', 10, 2);     // Giá tiền
+            $table->string('origin')->nullable();// Xuất xứ
+            $table->integer('stock')->default(0);// Số lượng tồn kho
+            $table->timestamps();
         });
 
-        <span class="hljs-comment">// Bảng orders - đơn hàng</span>
-        Schema::create(<span class="hljs-string">'orders'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;id();
-            <span class="hljs-variable">$table</span>-&gt;foreignId(<span class="hljs-string">'user_id'</span>)-&gt;constrained()-&gt;onDelete(<span class="hljs-string">'cascade'</span>); <span class="hljs-comment">// Người mua</span>
-            <span class="hljs-variable">$table</span>-&gt;decimal(<span class="hljs-string">'total_price'</span>, <span class="hljs-number">12</span>, <span class="hljs-number">2</span>);                            <span class="hljs-comment">// Tổng tiền đơn</span>
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'status'</span>)-&gt;default(<span class="hljs-string">'pending'</span>);                     <span class="hljs-comment">// Trạng thái: pending, completed, cancelled</span>
-            <span class="hljs-variable">$table</span>-&gt;timestamps();
+        // Bảng orders - đơn hàng
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');           // Người mua
+            $table->decimal('total_price', 12, 2); // Tổng tiền đơn
+            $table->string('status')->default('pending'); // Trạng thái: pending, completed, cancelled
+            $table->timestamps();
         });
 
-        <span class="hljs-comment">// Bảng order_items - chi tiết từng loại trái cây trong đơn hàng</span>
-        Schema::create(<span class="hljs-string">'order_items'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;id();
-            <span class="hljs-variable">$table</span>-&gt;foreignId(<span class="hljs-string">'order_id'</span>)-&gt;constrained()-&gt;onDelete(<span class="hljs-string">'cascade'</span>); <span class="hljs-comment">// Liên kết đến đơn hàng</span>
-            <span class="hljs-variable">$table</span>-&gt;foreignId(<span class="hljs-string">'fruit_id'</span>)-&gt;constrained(<span class="hljs-string">'fruits'</span>)-&gt;onDelete(<span class="hljs-string">'cascade'</span>); <span class="hljs-comment">// Liên kết đến trái cây</span>
-            <span class="hljs-variable">$table</span>-&gt;integer(<span class="hljs-string">'quantity'</span>);        <span class="hljs-comment">// Số lượng mua</span>
-            <span class="hljs-variable">$table</span>-&gt;decimal(<span class="hljs-string">'price'</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>);    <span class="hljs-comment">// Giá tại thời điểm mua</span>
-            <span class="hljs-variable">$table</span>-&gt;timestamps();
+        // Bảng order_items - chi tiết từng loại trái cây trong đơn hàng
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('order_id')
+                ->constrained()
+                ->onDelete('cascade');           // Liên kết đến đơn hàng
+            $table->foreignId('fruit_id')
+                ->constrained('fruits')
+                ->onDelete('cascade');           // Liên kết đến trái cây
+            $table->integer('quantity');         // Số lượng mua
+            $table->decimal('price', 10, 2);     // Giá tại thời điểm mua
+            $table->timestamps();
         });
 
-        <span class="hljs-comment">// Bảng password_reset_tokens</span>
-        Schema::create(<span class="hljs-string">'password_reset_tokens'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'email'</span>)-&gt;primary();
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'token'</span>);
-            <span class="hljs-variable">$table</span>-&gt;timestamp(<span class="hljs-string">'created_at'</span>)-&gt;nullable();
+        // Bảng password_reset_tokens
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
         });
 
-        <span class="hljs-comment">// Bảng sessions</span>
-        Schema::create(<span class="hljs-string">'sessions'</span>, <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">Blueprint <span class="hljs-variable">$table</span></span>) </span>{
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'id'</span>)-&gt;primary();
-            <span class="hljs-variable">$table</span>-&gt;foreignId(<span class="hljs-string">'user_id'</span>)-&gt;nullable()-&gt;index();
-            <span class="hljs-variable">$table</span>-&gt;string(<span class="hljs-string">'ip_address'</span>, <span class="hljs-number">45</span>)-&gt;nullable();
-            <span class="hljs-variable">$table</span>-&gt;text(<span class="hljs-string">'user_agent'</span>)-&gt;nullable();
-            <span class="hljs-variable">$table</span>-&gt;longText(<span class="hljs-string">'payload'</span>);
-            <span class="hljs-variable">$table</span>-&gt;integer(<span class="hljs-string">'last_activity'</span>)-&gt;index();
+        // Bảng sessions
+        Schema::create('sessions', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->foreignId('user_id')->nullable()->index();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity')->index();
         });
     }
 
-    <span class="hljs-comment">/**
+    /**
      * Reverse the migrations.
-     */</span>
-    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">down</span>(<span class="hljs-params"></span>): <span class="hljs-title">void</span>
-    </span>{
-        Schema::dropIfExists(<span class="hljs-string">'sessions'</span>);
-        Schema::dropIfExists(<span class="hljs-string">'password_reset_tokens'</span>);
-        Schema::dropIfExists(<span class="hljs-string">'order_items'</span>);
-        Schema::dropIfExists(<span class="hljs-string">'orders'</span>);
-        Schema::dropIfExists(<span class="hljs-string">'fruits'</span>);
-        Schema::dropIfExists(<span class="hljs-string">'users'</span>);
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('order_items');
+        Schema::dropIfExists('orders');
+        Schema::dropIfExists('fruits');
+        Schema::dropIfExists('users');
     }
-
 };
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><hr><p></p><h1>User Story 9: ORM</h1><p></p><p></p><h2>Miêu tả</h2><p></p><p><b>ORM</b> là một kỹ thuật lập trình cho phép bạn làm việc với cơ sở dữ liệu quan hệ (như MySQL, PostgreSQL, SQL Server…) bằng cách sử dụng các đối tượng trong ngôn ngữ lập trình thay vì phải viết các câu lệnh SQL thủ công.</p><p></p><h2>Thực hiện</h2><p></p><p><b>Bước 1: key generate</b></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><code-block _nghost-ng-c587068631="" class="ng-tns-c587068631-122 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c587068631="" class="code-block ng-tns-c587068631-122 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]]" style="display: block;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiuvJrevZ6QAxUAAAAAHQAAAAAQ9AE"><div _ngcontent-ng-c587068631="" class="code-block-decoration header-formatted gds-title-s ng-tns-c587068631-122 ng-star-inserted" style=""><span _ngcontent-ng-c587068631="" class="ng-tns-c587068631-122">Bash</span><div _ngcontent-ng-c587068631="" class="buttons ng-tns-c587068631-122 ng-star-inserted"><button _ngcontent-ng-c587068631="" aria-label="Sao chép mã" mat-icon-button="" mattooltip="Sao chép mã" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c587068631-122 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c587068631="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c587068631="" class="formatted-code-block-internal-container ng-tns-c587068631-122"><div _ngcontent-ng-c587068631="" class="animated-opacity ng-tns-c587068631-122"><pre _ngcontent-ng-c587068631="" class="ng-tns-c587068631-122"><code _ngcontent-ng-c587068631="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c587068631-122">@ngvtu109 ➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan key:generate 
-Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
-INFO Application key <span class="hljs-built_in">set</span> successfully.
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p><b>Bước 2: migrate</b></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><code-block _nghost-ng-c587068631="" class="ng-tns-c587068631-123 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c587068631="" class="code-block ng-tns-c587068631-123 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]]" style="display: block;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiuvJrevZ6QAxUAAAAAHQAAAAAQ9QE"><div _ngcontent-ng-c587068631="" class="code-block-decoration header-formatted gds-title-s ng-tns-c587068631-123 ng-star-inserted" style=""><span _ngcontent-ng-c587068631="" class="ng-tns-c587068631-123">Bash</span><div _ngcontent-ng-c587068631="" class="buttons ng-tns-c587068631-123 ng-star-inserted"><button _ngcontent-ng-c587068631="" aria-label="Sao chép mã" mat-icon-button="" mattooltip="Sao chép mã" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c587068631-123 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c587068631="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c587068631="" class="formatted-code-block-internal-container ng-tns-c587068631-123"><div _ngcontent-ng-c587068631="" class="animated-opacity ng-tns-c587068631-123"><pre _ngcontent-ng-c587068631="" class="ng-tns-c587068631-123"><code _ngcontent-ng-c587068631="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c587068631-123">@➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan migrate 
-Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
-INFO Nothing to migrate.
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p><b>Bước 3: db:seed</b></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><code-block _nghost-ng-c587068631="" class="ng-tns-c587068631-124 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c587068631="" class="code-block ng-tns-c587068631-124 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]]" style="display: block;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiuvJrevZ6QAxUAAAAAHQAAAAAQ9gE"><div _ngcontent-ng-c587068631="" class="code-block-decoration header-formatted gds-title-s ng-tns-c587068631-124 ng-star-inserted" style=""><span _ngcontent-ng-c587068631="" class="ng-tns-c587068631-124">Bash</span><div _ngcontent-ng-c587068631="" class="buttons ng-tns-c587068631-124 ng-star-inserted"><button _ngcontent-ng-c587068631="" aria-label="Sao chép mã" mat-icon-button="" mattooltip="Sao chép mã" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c587068631-124 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c587068631="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c587068631="" class="formatted-code-block-internal-container ng-tns-c587068631-124"><div _ngcontent-ng-c587068631="" class="animated-opacity ng-tns-c587068631-124"><pre _ngcontent-ng-c587068631="" class="ng-tns-c587068631-124"><code _ngcontent-ng-c587068631="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c587068631-124">@ngvtu109 ➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan db:seed 
-Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
-INFO Seeding database.
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p></p><h2>Review</h2><p></p><p></p><h3>Controller (Ví dụ sử dụng ORM)</h3><p></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><code-block _nghost-ng-c587068631="" class="ng-tns-c587068631-125 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c587068631="" class="code-block ng-tns-c587068631-125 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]]" style="display: block;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiuvJrevZ6QAxUAAAAAHQAAAAAQ9wE"><div _ngcontent-ng-c587068631="" class="code-block-decoration header-formatted gds-title-s ng-tns-c587068631-125 ng-star-inserted" style=""><span _ngcontent-ng-c587068631="" class="ng-tns-c587068631-125">HTML</span><div _ngcontent-ng-c587068631="" class="buttons ng-tns-c587068631-125 ng-star-inserted"><button _ngcontent-ng-c587068631="" aria-label="Sao chép mã" mat-icon-button="" mattooltip="Sao chép mã" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c587068631-125 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_876fab1b116be3cd&quot;,&quot;c_1e85fa9e2fd7f9da&quot;,null,&quot;rc_300dded259772450&quot;,null,null,&quot;vi&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c587068631="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c587068631="" class="formatted-code-block-internal-container ng-tns-c587068631-125"><div _ngcontent-ng-c587068631="" class="animated-opacity ng-tns-c587068631-125"><pre _ngcontent-ng-c587068631="" class="ng-tns-c587068631-125"><code _ngcontent-ng-c587068631="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c587068631-125"><span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Danh sách trái cây<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
-Danh sách trái cây (ORM)
-
-@foreach($fruits as $fruit) @endforeach
-ID: {{ $fruit-&gt;id }}
-Tên trái cây: {{ $fruit-&gt;name }}
-Giá (VNĐ): {{ number_format($fruit-&gt;price, 0, ',', '.') }}</code></pre></div></div></div></code-block></response-element><!--EndFragment-->
-</body>
-</html>

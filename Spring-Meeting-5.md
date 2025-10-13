@@ -1,4 +1,4 @@
-User Story 10: Authentication
+## User Story 10: Authentication
 
 Mô tả:
 Authentication (Xác thực) trong Laravel là quá trình xác minh danh tính của người dùng, thường thông qua việc kiểm tra tên người dùng/email và mật khẩu.
@@ -17,7 +17,8 @@ Giảm thiểu rủi ro truy cập trái phép.
 
 Dễ dàng mở rộng tích hợp với API hoặc OAuth (Google, Facebook, GitHub, ...).
 
-User Story 11: CRUD Operations
+
+## User Story 11: CRUD Operations
 
 Mô tả:
 CRUD là viết tắt của Create, Read, Update, Delete — bốn chức năng cơ bản và thiết yếu trong mọi ứng dụng có tương tác với cơ sở dữ liệu.

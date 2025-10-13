@@ -238,10 +238,7 @@ class DucAnhController extends Controller
 {
     public function index(){
 
-        return view('DucAnhView');
+        return view('Ngvtu109View');
     }
 }
 
-```
-
-# Phân tích Project Framework
